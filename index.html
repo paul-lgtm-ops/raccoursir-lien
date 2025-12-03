@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="title">
+            <img src="7b077939dcda060902df44d3700b6d56.jpg">
+            <h2>Raccoursir un lien</h2>
+        </div>
+        <div class="content">
+            <p>Entrez votre lien</p>
+            <input type="text" id="longUrl" placeholder="www.exemple.com">
+        </div>
+        <div class="details">
+            <p id="shortUrl">www.result.com</p>
+            <div>
+                <button class="copyBtn" onclick="copyShortUrl()">
+                    <img src="bc372746828bceb3ca51d3df5be0e867.jpg">
+                </button>
+                <button class="generateLinkBtn" onclick="generateSortLink()">
+                    Raccoursir
+                </button>
+            </div>
+        </div>
+    </div>
+<script>
+    async function generateSortLink() {
+        const longUrl=document.getElementById("longUrl").value
+        const apiUrl='https://tinyurl.com/api-create.php?url=' +encodeURIComponent(longUrl)
+        console.log(apiUrl)
+        
+        try{
+            const response= await fetch(apiUrl)
+            const shortUrl= await response.text()
+
+            if(shortUrl){
+                document.getElementById("shortUrl").innerText=shortUrl
+            }else{
+                throw new Error('erreur')
+            }
+        }catch(error){
+            console.error("erreur", error)
+            document.getElementById("shortUrl").innerText='Impossible'
+        }
+    }
+    function copyShortUrl(){
+        const shortUrlElement=document.getElementById('shortUrl')
+        const range=document.createRange()
+        range.selectNode(shortUrlElement)
+        window.getSelection().removeAllRanges()
+        window.getSelection().addRange(range)
+        document.execCommand('copy')
+        window.getSelection().removeAllRanges()
+        alert("lien copié : " + shortUrlElement.innerText)
+    }
+</script>
+</body>
+</html>
